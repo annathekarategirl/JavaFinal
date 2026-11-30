@@ -17,7 +17,10 @@ public class Person implements Comparable<Person> {
 
     @Override
     public int compareTo(Person person) {
-        return 0;
+        if(this.name==person.name){
+            return 1;
+        }
+        else{return 0;}
     }
 
     public String getName() {
