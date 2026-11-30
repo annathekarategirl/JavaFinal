@@ -4,15 +4,19 @@
  */
 //Anna
 //AI generated bare bones getters, setters, and constructors using ChatGPT
+
+//MAKE THIS AN INTERFACE
 public class Person implements Comparable<Person> {
 
     private String name;
+    private int health;
 
     public Person() {
     }
 
     public Person(String name) {
         this.name = name;
+        this.health=100;
     }
 
     @Override
