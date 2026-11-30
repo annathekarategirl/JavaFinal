@@ -16,6 +16,9 @@ public class Oomf extends Person {
     }
 
     public Oomf(String name, ArrayList<String> dialogue) {
+        super(name);
+        this.dialogue=dialogue;
+        this.oomfed=false;
     }
 
     @Override
@@ -24,6 +27,7 @@ public class Oomf extends Person {
     }
 
     public void setName(String name) {
+        super.setName(name);
     }
 
     public ArrayList<String> getDialogue() {
@@ -31,6 +35,7 @@ public class Oomf extends Person {
     }
 
     public void setDialogue(ArrayList<String> dialogue) {
+        this.dialogue = dialogue;
     }
 
     public void printDialogue() {

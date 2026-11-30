@@ -17,15 +17,21 @@ public class Player extends Person {
     }
 
     public Player(int happinessPoints, int peopleFought,
-                  int peopleOomfed, double fightOomfRatio,
-                  String name) {
-    }
+              int peopleOomfed, double fightOomfRatio,
+              String name) {
+    this.happinessPoints = happinessPoints;
+    this.peopleFought = peopleFought;
+    this.peopleOomfed = peopleOomfed;
+    this.fightOomfRatio = fightOomfRatio;
+    super(name);
+}
 
     public String getName() {
-        return name;
+        return super.getName();
     }
 
     public void setName(String name) {
+        super.setName(name);
     }
 
     public int getHappiness() {
@@ -33,6 +39,7 @@ public class Player extends Person {
     }
 
     public void setHappiness(int points) {
+        this.happinessPoints = points;
     }
 
     public double getRatio() {
@@ -48,11 +55,17 @@ public class Player extends Person {
     }
 
     public void addFought() {
+        this.peopleFought++;
     }
 
     public void addOomfed() {
+        this.peopleOomfed++;
     }
 
-    public void fight() {
+    public void fight(Oomf oomf) {
+        
+        
+        this.peopleFought++;
+        
     }
 }
