@@ -45,6 +45,7 @@ public class Oomf extends Person {
     }
 
     public void switchOomfed() {
+        if(oomfed){oomfed=false;}else{oomfed=true;}
     }
 
     public Boolean getOomfed() {

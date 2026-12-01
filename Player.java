@@ -63,7 +63,7 @@ public class Player extends Person {
     }
 
     public void fight(Oomf oomf) {
-        
+
         
         this.peopleFought++;
         
