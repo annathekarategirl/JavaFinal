@@ -19,6 +19,8 @@ public class Oomf extends Person {
         super(name);
         this.dialogue=dialogue;
         this.oomfed=false;
+        //figure out health stuff
+        
     }
 
     @Override
@@ -39,6 +41,7 @@ public class Oomf extends Person {
     }
 
     public void printDialogue() {
+        
     }
 
     public void switchOomfed() {
