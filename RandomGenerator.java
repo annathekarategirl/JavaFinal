@@ -17,12 +17,19 @@ public class RandomGenerator{
     public void ChooseWord(){ //RYANS + ANNAS BRAIN CELLS
         int val= (int)Math.random()*wordList.size();
         this.wordleOftheDay=wordList.get(val);
-        System.out.print(this.wordleOftheDay);
-        //System.out.print("b");
+        //System.out.print(this.wordleOftheDay);
+        System.out.print(getwordleOftheDay());
     }
-    //public String setwordleOftheDay (String wordleOftheDay){
+    public void setwordleOftheDay (String wordleOftheDay){
+        this.wordleOftheDay=wordleOftheDay;
+        System.out.print(this.wordleOftheDay);
+
         //wordleOftheDay = this.wordleOftheDay;
-    //}
+        // use this to set the word of the day 
+    }
+    public String getwordleOftheDay(){
+        return wordleOftheDay; 
+    }
     //public String getchooseWord (String word){
 
     //}
