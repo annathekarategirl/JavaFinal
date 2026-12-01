@@ -32,5 +32,15 @@ public class Person implements Comparable<Person> {
     }
 
     public void setName(String name) {
+        this.name=name;
+    }
+    public int getHealth(){
+        return this.health;
+    }
+    public void setHealth(int num){
+        this.health=num;
+    }
+    public void minusHealth(int num){
+        this.health-=num;
     }
 }

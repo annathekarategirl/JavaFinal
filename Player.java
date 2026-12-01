@@ -63,8 +63,22 @@ public class Player extends Person {
     }
 
     public void fight(Oomf oomf) {
-        
-        
+        int yourLost=0;
+        int oomfLost=0;
+        for(int i=0; i<5;i++){
+            if(Math.random()>.5){
+                System.out.print(oomf.getName()+" got you good!\n-10 health");
+                minusHealth(10);
+                
+            }
+            System.out.print("You have "+this.getHealth());
+        }
+        if(yourLost>oomfLost){
+            System.out.print("You had a lil rough and tumble");
+        }
+        else{
+            System.out.print("You won. But at what cost..?");
+        }
         this.peopleFought++;
         
     }

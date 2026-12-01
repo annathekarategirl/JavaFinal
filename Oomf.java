@@ -5,17 +5,18 @@
 //Anna
 //AI generated bare bones getters, setters, and constructors using chatGPT
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Oomf extends Person {
 
     private String name;
-    private ArrayList<String> dialogue;
+    private String[] dialogue;
     private boolean oomfed;
-
+    Scanner scanner=new Scanner(System.in);
     public Oomf() {
     }
 
-    public Oomf(String name, ArrayList<String> dialogue) {
+    public Oomf(String name, String[] dialogue) {
         super(name);
         this.dialogue=dialogue;
         this.oomfed=false;
@@ -32,19 +33,23 @@ public class Oomf extends Person {
         super.setName(name);
     }
 
-    public ArrayList<String> getDialogue() {
+    public String[] getDialogue() {
         return this.dialogue;
     }
 
-    public void setDialogue(ArrayList<String> dialogue) {
+    public void setDialogue(String[] dialogue) {
         this.dialogue = dialogue;
     }
 
     public void printDialogue() {
-        
+        for(int i=0; i<dialogue.length;i++){
+            System.out.print(dialogue[i]);
+            String input=scanner.nextLine();
+        }
     }
 
     public void switchOomfed() {
+        if(oomfed){oomfed=false;}else{oomfed=true;}
     }
 
     public Boolean getOomfed() {
