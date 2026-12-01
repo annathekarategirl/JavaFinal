@@ -9,7 +9,7 @@
 public class Person implements Comparable<Person> {
 
     private String name;
-    private int health;
+    protected int health;
 
     public Person() {
     }
