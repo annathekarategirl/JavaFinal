@@ -9,11 +9,12 @@ import java.util.Scanner;
 
 public class Oomf extends Person {
 
-    private String name;
+    //private String name;
     private String[] dialogue;
     private boolean oomfed;
     Scanner scanner=new Scanner(System.in);
     public Oomf() {
+        super();
     }
 
     public Oomf(String name, String[] dialogue) {
@@ -26,7 +27,7 @@ public class Oomf extends Person {
 
     @Override
     public String getName() {
-        return this.name+" oomf";
+        return super.getName()+" oomf";
     }
 
     public void setName(String name) {
