@@ -4,7 +4,7 @@
  */
 //Anna
 //AI generated bare bones getters, setters, and constructors using chatGPT
-
+import java.util.Scanner;
 public class Player extends Person {
 
     private int happinessPoints;
@@ -12,17 +12,15 @@ public class Player extends Person {
     private int peopleOomfed;
     private double fightOomfRatio;
     private String name;
-
+    Scanner scanner=new Scanner(System.in);
     public Player() {
     }
 
-    public Player(int happinessPoints, int peopleFought,
-              int peopleOomfed, double fightOomfRatio,
-              String name) {
+    public Player(int happinessPoints,String name) {
     this.happinessPoints = happinessPoints;
-    this.peopleFought = peopleFought;
-    this.peopleOomfed = peopleOomfed;
-    this.fightOomfRatio = fightOomfRatio;
+    this.peopleFought = 0;
+    this.peopleOomfed = 0;
+    this.fightOomfRatio = 0;
     super(name);
 }
 
@@ -43,6 +41,7 @@ public class Player extends Person {
     }
 
     public double getRatio() {
+        fightOomfRatio=this.peopleFought/this.peopleOomfed;
         return fightOomfRatio;
     }
 
@@ -67,14 +66,17 @@ public class Player extends Person {
         int oomfLost=0;
         for(int i=0; i<5;i++){
             if(Math.random()>.5){
-                System.out.print(oomf.getName()+" got you good!\n-10 health");
-                minusHealth(10);
-                
+                System.out.println(oomf.getName()+" got you good!\n-10 health");
+                this.minusHealth(10);
+                yourLost+=10;
+            }else{
+                System.out.println("You beat "+oomf.getName()+" up!\nThey lost 10 health");
             }
-            System.out.print("You have "+this.getHealth());
+            System.out.println("You have "+this.getHealth());
+            String input=scanner.nextLine();
         }
         if(yourLost>oomfLost){
-            System.out.print("You had a lil rough and tumble");
+            System.out.print("You had a lil rough and tumble...and lost. Everyone point and laugh!");
         }
         else{
             System.out.print("You won. But at what cost..?");
