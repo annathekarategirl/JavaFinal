@@ -76,10 +76,10 @@ public class Player extends Person {
             String input=scanner.nextLine();
         }
         if(yourLost>oomfLost){
-            System.out.print("You had a lil rough and tumble...and lost. Everyone point and laugh!");
+            System.out.println("You had a lil rough and tumble...and lost. Everyone point and laugh!");
         }
         else{
-            System.out.print("You won. But at what cost..?");
+            System.out.println("You won. But at what cost..?");
         }
         this.peopleFought++;
         

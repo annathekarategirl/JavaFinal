@@ -21,7 +21,7 @@ public class Person implements Comparable<Person> {
 
     @Override
     public int compareTo(Person person) {
-        if(this.getName()+" oomf"==person.getName()){
+        if((this.getName()+" oomf").equals(person.getName())){
             return 1;
         }
         else{return 0;}
