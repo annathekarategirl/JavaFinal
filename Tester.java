@@ -38,24 +38,27 @@ public class Tester{
         //Pick oomf
         //Main game loop
         Oomf currentOomf;
-        for(int i=0;i<oomfs.size();i++){
-            currentOomf=oomfs.get(i);
-            oomfs.remove(i);
+        while(!oomfs.isEmpty()){
+
+            currentOomf=oomfs.get(0);
+            oomfs.remove(0);
             System.out.println("You approach "+currentOomf.getName());
             System.out.println("Do you want to fight them or say hi? (1 for fight, 2 for greet) ");
             //do some error handling
             int choiceFO=scanner.nextInt();
             if(choiceFO==1){
+                player.setHappiness(player.getHappiness()-25);
                 player.fight(currentOomf);
                 continue;
             }else if(choiceFO==2){
                 currentOomf.printDialogue();
+                player.setHappiness(player.getHappiness()+25);
             }
             System.out.print("Now that you got to know them, are you going to fight them? (1: yes, 2: no)");
             choiceFO=scanner.nextInt();
             switch(choiceFO){
-                case 1: player.fight(currentOomf);continue;
-                case 2: System.out.println("Yay you have a friend!");continue;//Do happiness points somewhere
+                case 1: player.setHappiness(player.getHappiness()-50);player.fight(currentOomf);continue;
+                case 2: player.setHappiness(player.getHappiness()+25);System.out.println("Yay you have a friend!");continue;//Do happiness points somewhere
                 default: System.out.println("Your ");continue;//error handling eventually
             }
         }

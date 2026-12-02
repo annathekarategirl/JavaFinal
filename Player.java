@@ -84,4 +84,8 @@ public class Player extends Person {
         this.peopleFought++;
         
     }
+    public void ending(){
+        System.out.println("You met a lot of people today.");
+        System.out.print("You started with 100 happiness points. You now have "+this.get)
+    }
 }
