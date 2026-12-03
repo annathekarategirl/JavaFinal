@@ -45,7 +45,12 @@ public class Tester{
             System.out.println("You approach "+currentOomf.getName());
             System.out.println("Do you want to fight them or say hi? (1 for fight, 2 for greet) ");
             //do some error handling
-            int choiceFO=scanner.nextInt();
+            
+            int choiceFO=0;
+            while(choiceFO!=1&&choiceFO!=2){
+                choiceFO=scanner.nextInt();
+                System.out.println("1 or 2");
+            }
             if(choiceFO==1){
                 player.setHappiness(player.getHappiness()-25);
                 player.fight(currentOomf);
@@ -62,5 +67,6 @@ public class Tester{
                 default: System.out.println("Your ");continue;//error handling eventually
             }
         }
+        player.ending();
     }
 }

@@ -6,7 +6,7 @@
 //AI generated bare bones getters, setters, and constructors using ChatGPT
 
 //MAKE THIS AN INTERFACE
-public class Person extends generalAbstract implements Comparable<Person>,generalInterface {
+public class Person extends generalAbstract implements Comparable<Person> {
 
     private String name;
     protected int health;
