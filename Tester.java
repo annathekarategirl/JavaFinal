@@ -8,7 +8,7 @@ public class Tester{
     
     }
 
-    public static void oomfBrawl(){
+    public static int oomfBrawl(){
         //Init oomfs
         ArrayList<Oomf> oomfs=new ArrayList<>();
         Oomf joomf=new Oomf("J",new String[]{"Hey bud I'm J.","You like pizza?","Same.","Sup with you?"});
@@ -54,16 +54,18 @@ public class Tester{
                 continue;
             }else if(choiceFO==2){
                 currentOomf.printDialogue();
+                player.addOomfed();
                 player.setHappiness(player.getHappiness()+25);
             }
             System.out.print("Now that you got to know them, are you going to fight them? (1: yes, 2: no)");
             choiceFO=player.choiceFO();
             switch(choiceFO){
                 case 1: player.setHappiness(player.getHappiness()-50);player.fight(currentOomf);continue;
-                case 2: player.setHappiness(player.getHappiness()+25);System.out.println("Yay you have a friend!");continue;//Do happiness points somewhere
+                case 2: player.setHappiness(player.getHappiness()+25);System.out.println("Yay you have a friend!");player.addOomfed();continue;//Do happiness points somewhere
                 default: System.out.println("Your ");continue;//error handling eventually
             }
         }
         player.ending();
+        return player.getHappiness();
     }
 }
