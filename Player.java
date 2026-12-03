@@ -41,7 +41,11 @@ public class Player extends Person {
     }
 
     public double getRatio() {
+        if(this.peopleOomfed!=0){
         fightOomfRatio=this.peopleFought/this.peopleOomfed;
+        }else{
+            return 1;
+        }
         return fightOomfRatio;
     }
 
@@ -76,12 +80,34 @@ public class Player extends Person {
             String input=scanner.nextLine();
         }
         if(yourLost>oomfLost){
-            System.out.print("You had a lil rough and tumble...and lost. Everyone point and laugh!");
+            System.out.println("You had a lil rough and tumble...and lost. Everyone point and laugh!");
         }
         else{
-            System.out.print("You won. But at what cost..?");
+            System.out.println("You won. But at what cost..?");
         }
         this.peopleFought++;
         
+    }
+    public void ending(){
+        System.out.println("You met a lot of people today.");
+        System.out.println("You started with 100 happiness points. You now have "+this.getHappiness()+".\nYou fought "+this.getFought()+" people and oomfed "+this.getOomfed()+" people.");
+        if(this.getRatio()>=.66){
+            System.out.print("You chose violence. I hope you're happy. Oh wait, you're not.");
+        }else if(this.getRatio()<.66 && this.getRatio()>.33){
+            System.out.print("You were neutral. You chose your friends and enemies with much consideration");
+        }else if(fightOomfRatio<=.33){
+            System.out.print("Yayy happy happy joy joy you love friends yayyy");
+        }
+
+    }
+    public int choiceFO(){
+        int choiceFO=0;
+            while(choiceFO!=1&&choiceFO!=2){
+                choiceFO=scanner.nextInt();
+                if(choiceFO!=1&&choiceFO!=2){
+                System.out.println("1 or 2");
+                }
+            }
+            return choiceFO;
     }
 }

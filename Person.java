@@ -6,7 +6,7 @@
 //AI generated bare bones getters, setters, and constructors using ChatGPT
 
 //MAKE THIS AN INTERFACE
-public class Person implements Comparable<Person> {
+public class Person extends generalAbstract implements Comparable<Person> {
 
     private String name;
     protected int health;
@@ -21,7 +21,7 @@ public class Person implements Comparable<Person> {
 
     @Override
     public int compareTo(Person person) {
-        if(this.getName()+" oomf"==person.getName()){
+        if((this.getName()+" oomf").equals(person.getName())){
             return 1;
         }
         else{return 0;}

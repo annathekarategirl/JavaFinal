@@ -46,7 +46,7 @@ public class Oomf extends Person {
         for(int i=0; i<dialogue.length;i++){
             System.out.print(dialogue[i]);
             String input=scanner.nextLine();
-        }
+        } switchOomfed();
     }
 
     public void switchOomfed() {
