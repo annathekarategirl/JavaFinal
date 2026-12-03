@@ -22,6 +22,9 @@ public class dive{
         items.add(new Item("small treaure",0,35));
         items.add(new Item("debre",-5,-10));
         items.add(new Item("gold coin",0,25));
+        Item goodCreature = new Item("good Creature", -1,-10);
+        Item badCreature = new Item("Creature", -5,-30);
+        Item pirateToken = new Item("token", 10,500);
         System.out.println("welcome to your journy under the sea start by diveing and find treauser ");
         System.out.println("good luck");
         while(true){
@@ -32,6 +35,22 @@ public class dive{
             System.out.println("1. dive deeper");
             System.out.println("2. surface");
             int user = input.nextInt();
+            int eventChance = x.nextInt(100)+1;
+            if(eventChance <= 10){
+                System.out.println("A creature attacked you ");
+                System.out.println("luckaly you were able to escape with little damage");
+                JameyPlayer.find(goodCreature);
+            }
+            else if(eventChance <= 20){
+                System.out.println("A creature attacked you ");
+                System.out.println("luckaly you were able to escape");
+                JameyPlayer.find(badCreature);
+            }
+            else if(eventChance == 69){
+                System.out.println("you obtained the fortnite pirate token ");
+                System.out.println("youve been given all this world has to offer");
+                JameyPlayer.find(pirateToken);
+            }
             if (user == 1){
                 System.out.println("the water darkens");
                 currentOxygen += x.nextInt(13)+1;
