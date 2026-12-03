@@ -24,6 +24,7 @@ public class dive{
         items.add(new Item("gold coin",0,25));
         Item goodCreature = new Item("good Creature", -1,-10);
         Item badCreature = new Item("Creature", -5,-30);
+        Item sub = new Item("explosion", -20,-20);        
         Item pirateToken = new Item("token", 10,500);
         System.out.println("welcome to your journy under the sea start by diveing and find treauser ");
         System.out.println("good luck");
@@ -45,6 +46,11 @@ public class dive{
                 System.out.println("A creature attacked you ");
                 System.out.println("luckaly you were able to escape");
                 JameyPlayer.find(badCreature);
+            }
+            if(eventChance == 21){
+                System.out.println("a submarine nearbye imploded");
+                System.out.println("the blast throws you down deeper");
+                JameyPlayer.find(sub);
             }
             else if(eventChance == 69){
                 System.out.println("you obtained the fortnite pirate token ");
