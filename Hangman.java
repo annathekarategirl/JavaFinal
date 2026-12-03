@@ -3,49 +3,124 @@ Author: Jiya :)
 Purpose: this is the file that will help compile hangman and connect the dots between the other 2 files (User & Word). 
 */
 
-import java.util.Scanner;
 import java.util.Random;
+import java.util.Scanner;
 
-public class Hangman{
-   private Word word;
-   private Player player;
+public class Hangman {
 
-  //constructor
-  public Hangman(String playerName){
-    String[] words = {
-      "computer",
-      "school",
-      "keyboard",
-      "programming",
-      "christmas",
-      "summer",
-      "birthday",
-      "graduation",
-      "olympiad"
-}; 
+    //stores the word and player objects
+    private Word word;
+    private User user;
 
-  //helps java select random words 
-  Random random = new Random(); 
+    //creates a new game and randomly selects a word
+    public Hangman(String playerName) {
+        String[] words = {
+            "computer", "elephant", "basketball",
+            "school", "chocolate", "mountain",
+            "dinosaur", "rainbow", "computer", "school",
+            "keyboard","programming","christmas","summer",
+            "birthday","graduation","olympiad"
+        };
 
-  //picks random index from the array
-  String selectedWord = words[random.nextInt(words.length)];
+        Random random = new Random();
+        String selectedWord = words[random.nextInt(words.length)];
 
-  //user's name & word
-  word = new Word(selectedWord);
-  user = new User(userName);
-}
-  // getters
+        word = new Word(selectedWord);
+        user = new User(playerName);
+    }
+
+    // returns the word object
     public Word getWord() {
         return word;
     }
-    public User getUser() {
-        return player;
-    }
-  // setters
+
+    // changes the word object
     public void setWord(Word word) {
         this.word = word;
     }
 
+    // returns the user object
+    public User getUser() {
+        return user;
+    }
+
+    //changes the user object
     public void setUser(User user) {
         this.user = user;
     }
+
+    //starts the hangman game
+    public void startGame() {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("\nWelcome to Hangman, " + user.getName() + "!");
+
+        //continues while the player has attempts and has not won
+        while (user.getAttemptsLeft() > 0 &&
+               !word.isComplete(user.getGuessedLetters())) {
+
+            System.out.println("\nWord: " +
+                word.displayWord(user.getGuessedLetters()));
+
+            System.out.println("Attempts left: " +
+                user.getAttemptsLeft());
+
+            System.out.println("Guessed letters: " +
+                user.getGuessedLetters());
+
+            System.out.print("Guess a letter: ");
+            String guess = input.nextLine().toLowerCase();
+
+            try {
+                //makes sure the player enters exactly one letter
+                if (guess.length() != 1 ||
+                    !Character.isLetter(guess.charAt(0))) {
+
+                    throw new InvalidGuessException(
+                        "Please enter exactly one letter."
+                    );
+                }
+
+                char letter = guess.charAt(0);
+
+                //checks if the letter was already guessed
+                if (!user.makeGuess(letter)) {
+                    System.out.println("You already guessed that letter!");
+                    continue;
+                }
+
+                //checks whether the guessed letter is correct
+                if (word.checkLetter(letter)) {
+                    System.out.println("Correct guess!");
+                } else {
+                    System.out.println("Incorrect guess!");
+                    user.loseAttempt();
+                }
+
+            } catch (InvalidGuessException e) {
+                //displays the error message for an invalid guess
+                System.out.println(e.getMessage());
+            }
+        }
+
+        //displays the final game result
+        displayResult();
+    }
+
+    //checks whether the player won or lost
+    public void displayResult() {
+        if (word.isComplete(user.getGuessedLetters())) {
+            System.out.println("\nCongratulations, " +
+                user.getName() + "! You won!");
+        } else {
+            System.out.println("\nGame over! Better luck next time.");
+            System.out.println("The word was: " + word.getSecretWord());
+        }
+    }
+
+    //returns a description of the game
+    @Override
+    public String toString() {
+        return "Hangman game for " + user.getName();
+    }
+}
