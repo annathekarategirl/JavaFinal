@@ -1,47 +1,8 @@
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
-class Player{
-    private int oxygen;
-    private int money;
-    public  Player(){
-        oxygen = 21;
-        money = 0;
-    }
-    public void find(Item thing){
-        oxygen += thing.getOxygen();
-        money += thing.getMoney();
-    }
-    public int getMoney(){
-        return money;
-    }
-    public int getOxygen(){
-        return oxygen;
-    }
-    public void reset(){
-        oxygen = 21;
-        money = 0;
-    }
-}
-class Item{
-    private String name;
-    private int oxygen;
-    private int money;
-    public Item(String name, int oxygen,int money){
-        this.name = name;
-        this.oxygen = oxygen;
-        this.money = money;
-    }
-    public String getName(){
-        return name;
-    }
-    public int getOxygen(){
-        return oxygen;
-    }
-    public int getMoney(){
-        return money;
-    }
-}
+
+
 public class dive{
     
     Scanner input = new Scanner(System.in);
