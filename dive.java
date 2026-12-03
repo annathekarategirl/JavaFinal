@@ -9,6 +9,7 @@ public class dive{
     Random x = new Random();
     ArrayList<Item> items;
     public void main(String[] args){
+        JameyPlayer JameyPlayer = new JameyPlayer();
         items = new ArrayList<>();
         items.add(new Item("gold coin",0,25));
         items.add(new Item("gold chest",-2,100));
@@ -24,7 +25,6 @@ public class dive{
         System.out.println("welcome to your journy under the sea start by diveing and find treauser ");
         System.out.println("good luck");
         while(true){
-            JameyPlayer JameyPlayer = new JameyPlayer();
             int currentOxygen = 0;
             boolean playing = true;
         while(playing){
@@ -46,7 +46,7 @@ public class dive{
                     for(int i = 0; i < 3; i++){
                         Item z = items.get(x.nextInt(items.size()));
                         JameyPlayer.find(z);
-                        System.out.println("thats amazing you found a"+(z.getName()));
+                        System.out.println("thats amazing you found a "+(z.getName()));
                     }
                 }
                 else{
