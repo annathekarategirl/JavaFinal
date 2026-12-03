@@ -104,7 +104,9 @@ public class Player extends Person {
         int choiceFO=0;
             while(choiceFO!=1&&choiceFO!=2){
                 choiceFO=scanner.nextInt();
+                if(choiceFO!=1&&choiceFO!=2){
                 System.out.println("1 or 2");
+                }
             }
             return choiceFO;
     }
