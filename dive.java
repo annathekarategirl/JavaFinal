@@ -36,6 +36,7 @@ public class dive{
             System.out.println("2. surface");
             int user = input.nextInt();
             int eventChance = x.nextInt(100)+1;
+            System.out.println(eventChance);
             if(eventChance <= 10){
                 System.out.println("A creature attacked you ");
                 System.out.println("luckaly you were able to escape with little damage");
