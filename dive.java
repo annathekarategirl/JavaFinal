@@ -24,34 +24,34 @@ public class dive{
         System.out.println("welcome to your journy under the sea start by diveing and find treauser ");
         System.out.println("good luck");
         while(true){
-            Player player = new Player();
+            JameyPlayer JameyPlayer = new JameyPlayer();
             int currentOxygen = 0;
             boolean playing = true;
         while(playing){
-            System.out.println("Current Depth: "+ currentOxygen+"/"+(player.getOxygen()));
+            System.out.println("Current Depth: "+ currentOxygen+"/"+(JameyPlayer.getOxygen()));
             System.out.println("1. dive deeper");
             System.out.println("2. surface");
             int user = input.nextInt();
             if (user == 1){
                 System.out.println("the water darkens");
                 currentOxygen += x.nextInt(13)+1;
-                if (currentOxygen > (player.getOxygen())){
+                if (currentOxygen > (JameyPlayer.getOxygen())){
                     System.out.println("you went too deep");
-                    player.reset();
+                    JameyPlayer.reset();
                     playing = false;
                 }
-                else if(currentOxygen == (player.getOxygen())){
+                else if(currentOxygen == (JameyPlayer.getOxygen())){
                     System.out.println("you made it to a shipwreak just before running out of oxygen");
                     System.out.println("you found 3 items");
                     for(int i = 0; i < 3; i++){
                         Item z = items.get(x.nextInt(items.size()));
-                        player.find(z);
+                        JameyPlayer.find(z);
                         System.out.println("thats amazing you found a"+(z.getName()));
                     }
                 }
                 else{
                     Item z = items.get(x.nextInt(items.size()));
-                    player.find(z);
+                    JameyPlayer.find(z);
                     System.out.println("thats amazing you found a "+(z.getName()));
                 }
 
@@ -62,7 +62,7 @@ public class dive{
             }
         }
         System.out.println("current stats");
-        System.out.println("money: "+player.getMoney());
+        System.out.println("money: "+JameyPlayer.getMoney());
         System.out.println("would you like to dive ageain");
         System.out.println("1. yes");
         System.out.println("2. no");
