@@ -100,4 +100,12 @@ public class Player extends Person {
         }
 
     }
+    public int choiceFO(){
+        int choiceFO=0;
+            while(choiceFO!=1&&choiceFO!=2){
+                choiceFO=scanner.nextInt();
+                System.out.println("1 or 2");
+            }
+            return choiceFO;
+    }
 }

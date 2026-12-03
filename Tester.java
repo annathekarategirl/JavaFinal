@@ -47,10 +47,7 @@ public class Tester{
             //do some error handling
             
             int choiceFO=0;
-            while(choiceFO!=1&&choiceFO!=2){
-                choiceFO=scanner.nextInt();
-                System.out.println("1 or 2");
-            }
+            choiceFO=player.choiceFO();
             if(choiceFO==1){
                 player.setHappiness(player.getHappiness()-25);
                 player.fight(currentOomf);
@@ -60,7 +57,7 @@ public class Tester{
                 player.setHappiness(player.getHappiness()+25);
             }
             System.out.print("Now that you got to know them, are you going to fight them? (1: yes, 2: no)");
-            choiceFO=scanner.nextInt();
+            choiceFO=player.choiceFO();
             switch(choiceFO){
                 case 1: player.setHappiness(player.getHappiness()-50);player.fight(currentOomf);continue;
                 case 2: player.setHappiness(player.getHappiness()+25);System.out.println("Yay you have a friend!");continue;//Do happiness points somewhere
