@@ -9,7 +9,7 @@ public class Menu{
         //ov
         //loop
         Boolean playing=true;
-                
+                System.out.print("");
         int score=0;
         Scanner scanner=new Scanner(System.in);
         int chooseGame=0;
