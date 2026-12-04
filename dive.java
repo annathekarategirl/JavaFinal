@@ -1,17 +1,22 @@
 //import statements
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Random;
 import java.util.Scanner;
 
 //the entire gameplay class
 public class dive{
     //inisalizing items and varables 
-    Scanner input = new Scanner(System.in);
+    
+    public void main(String[] args){
+        
+}
+public static int fame(String name){
+JameyPlayer JameyPlayer = new JameyPlayer();
+        Scanner input = new Scanner(System.in);
     Random x = new Random();
     ArrayList<Item> items;
-    public void main(String[] args){
-        JameyPlayer JameyPlayer = new JameyPlayer();
-        items = new ArrayList<>();
+    items = new ArrayList<>();
         items.add(new Item("gold coin",0,25));
         items.add(new Item("gold chest",-2,100));
         items.add(new Item("small tank",1,0));
@@ -31,12 +36,13 @@ public class dive{
         System.out.println("good luck");
         //runs forever until quit
         while(true){
-            int currentOxygen = 0;
+            int currentHealth = 0;
             boolean playing = true;
         //per round loop
         while(playing){
+            try{
             //asks the user what they want to do
-            System.out.println("Current Depth: "+ currentOxygen+"/"+(JameyPlayer.getOxygen()));
+            System.out.println("Current Depth: "+ currentHealth+"/"+(JameyPlayer.getHealth()));
             System.out.println("1. dive deeper");
             System.out.println("2. surface");
             int user = input.nextInt();
@@ -55,7 +61,7 @@ public class dive{
             if(eventChance == 21){
                 System.out.println("a submarine nearbye imploded");
                 System.out.println("the blast throws you down deeper");
-                JameyPlayer.find(goodCreature);
+                JameyPlayer.find(sub);
             }
             else if(eventChance == 69){
                 System.out.println("you obtained the fortnite pirate token ");
@@ -65,14 +71,14 @@ public class dive{
             //add depthg to the users depth and calculates what that means for the player 
             if (user == 1){
                 System.out.println("the water darkens");
-                currentOxygen += x.nextInt(13)+1;
-                if (currentOxygen > (JameyPlayer.getOxygen())){
+                currentHealth += x.nextInt(13)+1;
+                if (currentHealth > (JameyPlayer.getHealth())){
                     System.out.println("you went too deep");
                     JameyPlayer.reset();
                     playing = false;
                 }
-                else if(currentOxygen == (JameyPlayer.getOxygen())){
-                    System.out.println("you made it to a shipwreak just before running out of oxygen");
+                else if(currentHealth == (JameyPlayer.getHealth())){
+                    System.out.println("you made it to a shipwreak just before running out of health");
                     System.out.println("you found 3 items");
                     for(int i = 0; i < 3; i++){
                         Item z = items.get(x.nextInt(items.size()));
@@ -92,6 +98,11 @@ public class dive{
                 playing = false;
             }
         }
+        catch(InputMismatchException e){
+            System.out.println("plese enter a numebr next time");
+            input.next();
+        }
+    }
         //end of round stats and asks user if they want to play agean
         System.out.println("current stats");
         System.out.println("money: "+JameyPlayer.getMoney());
@@ -103,5 +114,6 @@ public class dive{
             break;
         }
     }
+    return 4;
 }}
   
