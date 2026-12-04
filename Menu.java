@@ -1,6 +1,9 @@
 import java.util.Scanner;
-
+import java.util.InputMismatchException;
 import javax.xml.validation.Schema;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Random;
 public class Menu{
     public static void main(String[] args) {
     //central menu system
@@ -25,7 +28,7 @@ public class Menu{
             
             case 1: score+=oomfBrawl(name); break;
             case 2: score+=gensisgame();break;
-            case 3: score+=Jamygame();break;
+            case 3: score+=Jamygame(name);break;
             case 4: score+=Jiyagame();break;
             default: System.out.print("Not a game lol");
         }
