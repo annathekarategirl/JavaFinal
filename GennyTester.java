@@ -2,8 +2,11 @@
 public class GennyTester{
     public static void main(String[] args) {
     //USE THIS TO TEST CODE
-    RandomGenerator genb=new RandomGenerator();
+    WordleGame genb=new WordleGame();
     genb.ChooseWord();
+    genb.wordleEvalulator("beno");
+    genb.Feedback();
+    //System.out.println(genb.getwordleOftheDay());
     }
 
 }
