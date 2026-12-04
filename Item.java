@@ -1,17 +1,17 @@
 class Item{
     private String name;
-    private int oxygen;
+    private int health;
     private int money;
-    public Item(String name, int oxygen,int money){
+    public Item(String name, int health,int money){
         this.name = name;
-        this.oxygen = oxygen;
+        this.health = health;
         this.money = money;
     }
     public String getName(){
         return name;
     }
-    public int getOxygen(){
-        return oxygen;
+    public int getHealth(){
+        return health;
     }
     public int getMoney(){
         return money;

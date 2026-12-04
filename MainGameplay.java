@@ -36,8 +36,8 @@ public class MainGameplay {
 
         }
         System.out.println(myplayer.getHealth());
-        System.out.print(counter-1);
-        return counter*100;
+        //System.out.print(counter);
+        return (myplayer.getHealth());
         
         }
     }
