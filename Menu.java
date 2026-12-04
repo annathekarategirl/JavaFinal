@@ -1,6 +1,4 @@
 import java.util.Scanner;
-
-import javax.xml.validation.Schema;
 public class Menu{
     public static void main(String[] args) {
     //central menu system
