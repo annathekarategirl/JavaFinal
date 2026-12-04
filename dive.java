@@ -1,10 +1,11 @@
+//import statements
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
-
+//the entire gameplay class
 public class dive{
-    
+    //inisalizing items and varables 
     Scanner input = new Scanner(System.in);
     Random x = new Random();
     ArrayList<Item> items;
@@ -28,15 +29,19 @@ public class dive{
         Item pirateToken = new Item("token", 10,500);
         System.out.println("welcome to your journy under the sea start by diveing and find treauser ");
         System.out.println("good luck");
+        //runs forever until quit
         while(true){
             int currentOxygen = 0;
             boolean playing = true;
+        //per round loop
         while(playing){
+            //asks the user what they want to do
             System.out.println("Current Depth: "+ currentOxygen+"/"+(JameyPlayer.getOxygen()));
             System.out.println("1. dive deeper");
             System.out.println("2. surface");
             int user = input.nextInt();
             int eventChance = x.nextInt(100)+1;
+            //gives the user random events
             if(eventChance <= 10){
                 System.out.println("A creature attacked you ");
                 System.out.println("luckaly you were able to escape with little damage");
@@ -50,13 +55,14 @@ public class dive{
             if(eventChance == 21){
                 System.out.println("a submarine nearbye imploded");
                 System.out.println("the blast throws you down deeper");
-                JameyPlayer.find(sub);
+                JameyPlayer.find(goodCreature);
             }
             else if(eventChance == 69){
                 System.out.println("you obtained the fortnite pirate token ");
                 System.out.println("youve been given all this world has to offer");
                 JameyPlayer.find(pirateToken);
             }
+            //add depthg to the users depth and calculates what that means for the player 
             if (user == 1){
                 System.out.println("the water darkens");
                 currentOxygen += x.nextInt(13)+1;
@@ -86,6 +92,7 @@ public class dive{
                 playing = false;
             }
         }
+        //end of round stats and asks user if they want to play agean
         System.out.println("current stats");
         System.out.println("money: "+JameyPlayer.getMoney());
         System.out.println("would you like to dive ageain");
@@ -97,3 +104,4 @@ public class dive{
         }
     }
 }}
+  
