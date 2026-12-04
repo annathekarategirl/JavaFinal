@@ -19,11 +19,13 @@ public class Menu{
         name=scanner.next();
         while(playing){
         System.out.println("1: oomf brawl\n2: Genesis game\n3:JAmey game\n4:Jiya game");
+        while(chooseGame!=1&&chooseGame!=2){
         try{
         chooseGame=scanner.nextInt();
         }catch(InputMismatchException ex){
             chooseGame=0;
-        }
+            scanner.next();
+        }}
         switch(chooseGame){
             
             case 1: score+=oomfBrawl(name); break;
@@ -32,14 +34,18 @@ public class Menu{
             case 4: score+=Jiyagame();break;
             default: System.out.print("Not a game lol");
         }
+        chooseGame=0;
         System.out.println("Score: "+score);
         System.out.println("Continue playing? 1 Yes 2 No");
+        while(chooseGame!=1&&chooseGame!=2){
         try{
         chooseGame=scanner.nextInt();
         }catch(InputMismatchException ex){
             System.out.println("Input a number");
             chooseGame=0;
+            scanner.next();
         }
+    }
         switch(chooseGame){
             case 1: playing=true;break;
             case 2: playing=false;break;
