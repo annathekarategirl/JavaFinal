@@ -1,22 +1,23 @@
-class JameyPlayer{
-    private int oxygen;
+class JameyPlayer extends generalAbstract{
     private int money;
+    private String name ="jaamey";
+    private int health=21;
     public  JameyPlayer(){
-        oxygen = 21;
+        health = 21;
         money = 0;
     }
     public void find(Item thing){
-        oxygen += thing.getOxygen();
+        health += thing.getHealth();
         money += thing.getMoney();
     }
     public int getMoney(){
         return money;
     }
-    public int getOxygen(){
-        return oxygen;
+    public int getHealth(){
+        return health;
     }
     public void reset(){
-        oxygen = 21;
+        health = 21;
         money = 0;
     }
 }
