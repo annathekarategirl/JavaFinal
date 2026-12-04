@@ -11,6 +11,7 @@ public class Menu{
     public static void main(String[] args) {
     //central menu system
         //ov
+        System.out.print("");
         //loop
         Boolean playing=true;
                 System.out.print("");
