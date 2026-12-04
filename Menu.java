@@ -1,64 +1,30 @@
-//PUT AI PLEDGE ON EVERY FILE
-
-
 import java.util.Scanner;
-import java.util.InputMismatchException;
-import javax.xml.validation.Schema;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Random;
 public class Menu{
     public static void main(String[] args) {
     //central menu system
         //ov
         System.out.print("");
         //loop
-        Boolean playing=true;
-                System.out.print("");
         int score=0;
         Scanner scanner=new Scanner(System.in);
         int chooseGame=0;
-        String name="";
-        System.out.println("Enter name");
-        name=scanner.next();
-        while(playing){
-        System.out.println("1: oomf brawl\n2: Genesis game\n3:JAmey game\n4:Jiya game");
-        while(chooseGame!=1&&chooseGame!=2){
-        try{
+        System.out.print("1: oomf brawl\n2: Genesis game\n3:JAmey game\n4:Jiya game");
         chooseGame=scanner.nextInt();
-        }catch(InputMismatchException ex){
-            chooseGame=0;
-            scanner.next();
-        }}
         switch(chooseGame){
-            
-            case 1: score+=Game.oomfBrawl(name); break;
-            case 2: score+=Game.gensisgame();break;
-            case 3: score+=Game.Jamygame(name);break;
-            case 4: score+=Game.Jiyagame();break;
-            default: System.out.print("Not a game lol");
-        }
-        chooseGame=0;
-        System.out.println("Score: "+score);
-        System.out.println("Continue playing? 1 Yes 2 No");
-        while(chooseGame!=1&&chooseGame!=2){
-        try{
-        chooseGame=scanner.nextInt();
-        }catch(InputMismatchException ex){
-            System.out.println("Input a number");
-            chooseGame=0;
-            scanner.next();
+            case 1: score+=oomfBrawl(); break;
         }
     }
-        switch(chooseGame){
-            case 1: playing=true;break;
-            case 2: playing=false;break;
-            default: System.out.println("don't try to be funny");playing=false;break;
-        }
-        }
+
+    public static int oomfBrawl(){
+        return 1;
+    }
+    public static int gensisgame(){
+        return 1;
+    }
+    public static int Jamygame(){
+        return 1;
+    }
+    public static int Jiyagame(){
+        return 1;
     }
 }
-
-       
-//Anna tester; feel free to make your own testing file!
-
