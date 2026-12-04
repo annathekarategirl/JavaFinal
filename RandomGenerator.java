@@ -3,15 +3,19 @@ import java.util.ArrayList;
 //import java.util.list;
 public class RandomGenerator{
     private ArrayList<String> wordList = new ArrayList();
-    private String wordleOftheDay = " "; 
+    //private String wordleOftheDay = " "; 
+    private String wordleOftheDay;
     //private Random rand; // Jusat declaring it 
+    private ArrayList<Character> CorrectPostion;
+    private ArrayList<Character>  WrongPostion;
+    private  ArrayList<Character> IncorrectPostion; 
+    private boolean ismatch;
     public RandomGenerator(){
         //Random rand = new Random(); // I am intializes random to use later 
         this.wordList.add("bean");
         this.wordList.add("rice");
         this.wordList.add("time");
         this.wordList.add("write");
-
 
     }
     public void ChooseWord(){ //RYANS + ANNAS BRAIN CELLS
@@ -30,6 +34,23 @@ public class RandomGenerator{
     public String getwordleOftheDay(){
         return wordleOftheDay; 
     }
+    public void WordleEvalulator(){
+        this.CorrectPostion = new ArrayList<>();
+        this.WrongPostion = new ArrayList<>();
+        this.IncorrectPostion = new ArrayList<>(); 
+        
+
+
+        //this.ismatch = false; 
+    }
+
+
+
+
+
+
+
+
     //public String getchooseWord (String word){
 
     //}
