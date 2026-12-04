@@ -1,4 +1,6 @@
 /*
+Author: Jiya :)
+Purpose: error handling 
 Created using ChatGPT because I didn't understand why I was getting an error in my hangman class
 and didn't understand what it was until I found out I need this so it could display the exception. */
 
