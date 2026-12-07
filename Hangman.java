@@ -56,7 +56,7 @@ public class Hangman {
         System.out.println("\nWelcome to Hangman, " + user.getName() + "!");
 
         //continues while the player has attempts and has not won
-        while (user.getAttemptsLeft() > 0 &&
+        while (user.getHealth() > 0 &&
                !word.isComplete(user.getGuessedLetters())) {
 
             System.out.println("\nWord: " +
