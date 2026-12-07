@@ -8,7 +8,7 @@ Jiya M
 
 class JameyPlayer extends Person{
     private int money;
-    private int health=21;
+    private int health=25;
     public  JameyPlayer(){
         health = 21;
         money = 0;
