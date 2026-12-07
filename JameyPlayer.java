@@ -1,6 +1,5 @@
-class JameyPlayer extends generalAbstract{
+class JameyPlayer extends Person{
     private int money;
-    private String name ="jaamey";
     private int health=21;
     public  JameyPlayer(){
         health = 21;
