@@ -14,12 +14,9 @@ import java.util.Scanner;
 
 //the entire gameplay class
 public class dive{
-    //inisalizing items and varables 
     
-    public void main(String[] args){
-        
-}
 public static int fame(String name){
+    //inisalizing items and varables 
 JameyPlayer JameyPlayer = new JameyPlayer();
         Scanner input = new Scanner(System.in);
     Random x = new Random();
@@ -122,6 +119,6 @@ JameyPlayer JameyPlayer = new JameyPlayer();
             break;
         }
     }
-    return 4;
+    return JameyPlayer.getMoney();
 }}
   
