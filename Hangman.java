@@ -63,7 +63,7 @@ public class Hangman {
                 word.displayWord(user.getGuessedLetters()));
 
             System.out.println("Attempts left: " +
-                user.getAttemptsLeft());
+                user.getHealth());
 
             System.out.println("Guessed letters: " +
                 user.getGuessedLetters());
