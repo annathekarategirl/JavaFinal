@@ -1,12 +1,6 @@
 //import statements
-/*Our group has only used resources indicated below that are allowable. Any use of AI followed the course AI Use Policy and is documented in our code. The work submitted is
-our group’s, and only our group’s, work. 
-Anna M
-Genesis I
-Jamey B
-Jiya M
-12/7/2026*/
-
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Random;
@@ -39,6 +33,7 @@ JameyPlayer JameyPlayer = new JameyPlayer();
         Item pirateToken = new Item("token", 10,500);
         System.out.println("welcome to your journy under the sea start by diveing and find treauser ");
         System.out.println("good luck");
+        int maxMoney = 0;
         //runs forever until quit
         while(true){
             int currentHealth = 0;
@@ -111,6 +106,11 @@ JameyPlayer JameyPlayer = new JameyPlayer();
         //end of round stats and asks user if they want to play agean
         System.out.println("current stats");
         System.out.println("money: "+JameyPlayer.getMoney());
+
+        if(maxMoney < JameyPlayer.getMoney()){
+            maxMoney = JameyPlayer.getMoney();
+        }
+        System.out.println("Highest score: "+maxMoney);
         System.out.println("would you like to dive ageain");
         System.out.println("1. yes");
         System.out.println("2. no");
@@ -119,6 +119,6 @@ JameyPlayer JameyPlayer = new JameyPlayer();
             break;
         }
     }
-    return JameyPlayer.getMoney();
+    return maxMoney;
 }}
   
