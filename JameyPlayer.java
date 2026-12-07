@@ -10,7 +10,7 @@ class JameyPlayer extends Person{
     private int money;
     private int health=25;
     public  JameyPlayer(){
-        health = 21;
+        health = 25;
         money = 0;
     }
     public void find(Item thing){
