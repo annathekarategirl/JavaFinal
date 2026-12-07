@@ -2,6 +2,8 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Collections;
 //Anna tester; feel free to make your own testing file!
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 public class Tester{
     public static void main(String[] args) {
     oomfBrawl();

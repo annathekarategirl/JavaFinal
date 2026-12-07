@@ -2,7 +2,8 @@
 Author: Jiya :)
 Purpose: this is the file that will help manage the secret word & everything related to it. 
 */
-
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 import java.util.ArrayList;
 public class Word {
 

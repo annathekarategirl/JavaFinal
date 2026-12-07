@@ -1,8 +1,10 @@
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 public abstract class generalAbstract {
     private String name;
     private int health;
     generalAbstract(){
-        
+
     }
     //constructor
     public generalAbstract(String name, int health) {

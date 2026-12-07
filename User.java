@@ -2,6 +2,8 @@
 Author: Jiya :)
 Purpose: keeps track of the player's progress throughout the game. 
 */
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 import java.util.ArrayList;
 public class User extends Person {
 

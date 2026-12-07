@@ -1,3 +1,7 @@
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
+
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.InputMismatchException;

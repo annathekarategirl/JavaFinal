@@ -1,4 +1,5 @@
-//PUT AI PLEDGE ON EVERY FILE
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 
 
 import java.util.Scanner;

@@ -1,3 +1,5 @@
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 import java.util.Scanner;
 public class MainGameplay {
     public static void  main(String[] args){
