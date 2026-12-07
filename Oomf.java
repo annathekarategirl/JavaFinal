@@ -4,6 +4,8 @@
  */
 //Anna
 //AI generated bare bones getters, setters, and constructors using chatGPT
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -17,8 +19,8 @@ public class Oomf extends Person {
         super();
     }
 
-    public Oomf(String name, String[] dialogue) {
-        super(name);
+    public Oomf(String name,int health, String[] dialogue) {
+        super(name,health);
         this.dialogue=dialogue;
         this.oomfed=false;
         //figure out health stuff

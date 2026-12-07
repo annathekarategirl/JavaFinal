@@ -5,7 +5,8 @@
 //Anna
 //AI generated bare bones getters, setters, and constructors using ChatGPT
 
-//MAKE THIS AN INTERFACE
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 public class Person extends generalAbstract implements Comparable<Person> {
 
     private String name;

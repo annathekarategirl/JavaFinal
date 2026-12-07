@@ -1,3 +1,5 @@
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 class JameyPlayer extends Person{
     private int money;
     private int health=21;

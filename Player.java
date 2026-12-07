@@ -4,6 +4,8 @@
  */
 //Anna
 //AI generated bare bones getters, setters, and constructors using chatGPT
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 import java.util.Scanner;
 public class Player extends Person {
 

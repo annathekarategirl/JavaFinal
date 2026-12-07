@@ -1,4 +1,6 @@
 //Genesis Code Pray it works 
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 import java.util.ArrayList;
 //import java.util.list;
 public class RandomGenerator{

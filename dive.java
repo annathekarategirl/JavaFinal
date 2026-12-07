@@ -1,4 +1,6 @@
 //import statements
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Random;

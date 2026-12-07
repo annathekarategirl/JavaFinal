@@ -2,6 +2,8 @@
 Author: Jiya :)
 Purpose: this is the file that will help compile hangman and connect the dots between the other 2 files (User & Word). 
 */
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 
 import java.util.Random;
 import java.util.Scanner;

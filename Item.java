@@ -1,3 +1,5 @@
+// I have only used resources indicated that are allowable.
+//The work submitted is my, and only my work.
 class Item{
     private String name;
     private int health;
