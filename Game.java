@@ -22,7 +22,7 @@ public class Game {
         Scanner scanner= new Scanner(System.in);
         //System.out.println("Enter name");
         //String name=scanner.nextLine();
-        Player player=new Player(100,name);
+        Player player=new Player(100,name,100);
         System.out.println("Hi "+player.getName());
         //System.out.println(player.compareTo(oomfs.get(0)));
        // System.out.println(player.getName()+" oomf "+oomf.getName());

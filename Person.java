@@ -14,9 +14,9 @@ public class Person extends generalAbstract implements Comparable<Person> {
     public Person() {
     }
 
-    public Person(String name) {
+    public Person(String name, int health) {
         this.name = name;
-        this.health=100;
+        this.health=health;
     }
 
     @Override
