@@ -9,7 +9,7 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Game {
-        public static int oomfBrawl(){
+        public static int oomfBrawl(String name){
         //Init oomfs
         ArrayList<Oomf> oomfs=new ArrayList<>();
         Oomf joomf=new Oomf("J",100,new String[]{"Hey bud I'm J.","You like pizza?","Same.","Sup with you?"});
@@ -25,7 +25,7 @@ public class Game {
         //Get name
         Scanner scanner= new Scanner(System.in);
         System.out.println("Enter name");
-        String name=scanner.nextLine();
+        //String name=scanner.nextLine();
         Player player=new Player(100,name,100);
         System.out.println("Hi "+player.getName());
         //System.out.println(player.compareTo(oomfs.get(0)));
