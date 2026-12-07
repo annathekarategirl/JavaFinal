@@ -59,7 +59,7 @@ System.out.println("actual: " + testUser.makeGuess('a'));
 testUser.loseAttempt();
 
 System.out.println("expected: 5");
-System.out.println("actual: " + testUser.getAttemptsLeft());
+System.out.println("actual: " + testUser.getHealth());
 
 // starts an actual hangman game
 System.out.println("\nstarting hangman game!");
