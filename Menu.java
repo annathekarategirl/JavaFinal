@@ -60,36 +60,18 @@ try{
         }
         fileScanner.close();
     }
-    if (!player_found && name.equals("")){
+    /*if (!player_found && name.equals("")){
         String new_entry = name;
         Files.writeString(filepath,
             name+'\n', 
             StandardOpenOption.CREATE,
             StandardOpenOption.APPEND
         );
-    }
+    }*/
 }catch (FileNotFoundException e){
     //random stuff 
 } catch (IOException a){
     //random stuff 
-}
-try {
-    if(!player_found){
-        String score_entry = ""+score;
-        Files.writeString(
-            filepath, 
-            score_entry+'\n',
-            StandardOpenOption.CREATE,
-            StandardOpenOption.APPEND
-        );
-    }else{
-        ArrayList<String> lines = new ArrayList<>(Files.readAllLines(filepath));
-        lines.set(lineNumber-1, ""+score);
-        Files.write(filepath, lines);
-    }
-    Files.writeString(Path.of("Game_file.txt"), "The username is : " + name + "\nThe Score is: " + score );
-} catch (IOException e) {
-    System.out.println("File failed");
 }
 
 
@@ -135,6 +117,19 @@ try {
         }
 
 
+//after game update score
+try {
+    if(!player_found){
+        Files.writeString(Path.of("Game_file.txt"),  name + "\n" + score +"\n",StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+    }else{
+        ArrayList<String> lines = new ArrayList<>(Files.readAllLines(filepath));
+        lines.set(lineNumber-1, ""+score);
+        Files.write(filepath, lines);
+    }
+    
+} catch (IOException e) {
+    System.out.println("File failed");
+}
 
     }
 }
