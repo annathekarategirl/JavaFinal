@@ -9,7 +9,11 @@ public class HangmanTester {
 
 public static void main(String[] args) {
 
-Scanner input = new Scanner(System.in);
+Jiyagame();
+
+}
+public static void Jiyagame(){
+    Scanner input = new Scanner(System.in);
 
 System.out.print("Enter your name: ");
 String playerName = input.nextLine();
@@ -63,7 +67,6 @@ System.out.println("actual: " + testUser.getHealth());
 
 // starts an actual hangman game
 System.out.println("\nstarting hangman game!");
-
 }
 }
 
