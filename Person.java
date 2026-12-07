@@ -5,7 +5,14 @@
 //Anna
 //AI generated bare bones getters, setters, and constructors using ChatGPT
 
-//MAKE THIS AN INTERFACE
+/*Our group has only used resources indicated below that are allowable. Any use of AI followed the course AI Use Policy and is documented in our code. The work submitted is
+our group’s, and only our group’s, work. 
+Anna M
+Genesis I
+Jamey B
+Jiya M
+12/7/2026*/
+
 public class Person extends generalAbstract implements Comparable<Person> {
 
     private String name;
@@ -14,9 +21,9 @@ public class Person extends generalAbstract implements Comparable<Person> {
     public Person() {
     }
 
-    public Person(String name) {
+    public Person(String name, int health) {
         this.name = name;
-        this.health=100;
+        this.health=health;
     }
 
     @Override

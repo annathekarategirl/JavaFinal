@@ -1,4 +1,12 @@
 //import statements
+/*Our group has only used resources indicated below that are allowable. Any use of AI followed the course AI Use Policy and is documented in our code. The work submitted is
+our group’s, and only our group’s, work. 
+Anna M
+Genesis I
+Jamey B
+Jiya M
+12/7/2026*/
+
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Random;
@@ -6,12 +14,9 @@ import java.util.Scanner;
 
 //the entire gameplay class
 public class dive{
-    //inisalizing items and varables 
     
-    public void main(String[] args){
-        
-}
 public static int fame(String name){
+    //inisalizing items and varables 
 JameyPlayer JameyPlayer = new JameyPlayer();
         Scanner input = new Scanner(System.in);
     Random x = new Random();
@@ -114,6 +119,6 @@ JameyPlayer JameyPlayer = new JameyPlayer();
             break;
         }
     }
-    return 4;
+    return JameyPlayer.getMoney();
 }}
   

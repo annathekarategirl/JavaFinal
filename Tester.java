@@ -2,6 +2,14 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Collections;
 //Anna tester; feel free to make your own testing file!
+/*Our group has only used resources indicated below that are allowable. Any use of AI followed the course AI Use Policy and is documented in our code. The work submitted is
+our group’s, and only our group’s, work. 
+Anna M
+Genesis I
+Jamey B
+Jiya M
+12/7/2026*/
+
 public class Tester{
     public static void main(String[] args) {
     oomfBrawl();
@@ -11,10 +19,10 @@ public class Tester{
     public static int oomfBrawl(){
         //Init oomfs
         ArrayList<Oomf> oomfs=new ArrayList<>();
-        Oomf joomf=new Oomf("J",new String[]{"Hey bud I'm J.","You like pizza?","Same.","Sup with you?"});
-        Oomf alanOomf=new Oomf("Alan",new String[]{"Hello.","Are you here to check out a book?","No? That's okay. Let me know what I can assist you with.",
+        Oomf joomf=new Oomf("J",100,new String[]{"Hey bud I'm J.","You like pizza?","Same.","Sup with you?"});
+        Oomf alanOomf=new Oomf("Alan",100,new String[]{"Hello.","Are you here to check out a book?","No? That's okay. Let me know what I can assist you with.",
         "You say you are here to... \"oomf me up\"?","Okay then, that works."});
-        Oomf winOomf=new Oomf("Winford",new String[]{"A","aa","f","f"});
+        Oomf winOomf=new Oomf("Winford",100,new String[]{"A","aa","f","f"});
         oomfs.add(joomf);
         oomfs.add(alanOomf);
         oomfs.add(winOomf);
@@ -25,7 +33,7 @@ public class Tester{
         Scanner scanner= new Scanner(System.in);
         System.out.println("Enter name");
         String name=scanner.nextLine();
-        Player player=new Player(100,name);
+        Player player=new Player(100,name,100);
         System.out.println("Hi "+player.getName());
         //System.out.println(player.compareTo(oomfs.get(0)));
        // System.out.println(player.getName()+" oomf "+oomf.getName());

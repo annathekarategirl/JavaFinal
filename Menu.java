@@ -1,4 +1,10 @@
-//PUT AI PLEDGE ON EVERY FILE
+/*Our group has only used resources indicated below that are allowable. Any use of AI followed the course AI Use Policy and is documented in our code. The work submitted is
+our group’s, and only our group’s, work. 
+Anna M
+Genesis I
+Jamey B
+Jiya M
+12/7/2026*/
 
 
 import java.io.FileNotFoundException;
@@ -21,6 +27,7 @@ public class Menu{
         Scanner scanner=new Scanner(System.in);
         int chooseGame=0;
         String name="";
+    
         System.out.println("Enter name");
         name=scanner.next();
 
@@ -93,7 +100,7 @@ try {
         while(playing){
         chooseGame=0;
         System.out.println("1: oomf brawl\n2: Genesis game\n3:JAmey game\n4:Jiya game");
-        while(chooseGame!=1&&chooseGame!=2){
+        while(chooseGame!=1&&chooseGame!=2&&chooseGame!=3&&chooseGame!=4){
         try{
         chooseGame=scanner.nextInt();
         }catch(InputMismatchException ex){
@@ -101,13 +108,13 @@ try {
             scanner.next();
         }}
         switch(chooseGame){
-            
             case 1: score+=Game.oomfBrawl(name); break;
             case 2: score+=Game.Wordle();break;
             case 3: score+=Game.Jamygame(name);break;
-            case 4: Game.Jiyagame();break;//score+=Game.Jiyagame();break;
+            case 4: score+=Game.Jiyagame();break;
             default: System.out.print("Not a game lol");
         }
+
         chooseGame=0;
         System.out.println("Score: "+score);
         System.out.println("Continue playing? 1 Yes 2 No");
