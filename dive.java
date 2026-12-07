@@ -119,6 +119,6 @@ JameyPlayer JameyPlayer = new JameyPlayer();
             break;
         }
     }
-    return 4;
+    return maxMoney;
 }}
   
