@@ -21,7 +21,6 @@ public class Menu{
         String name="";
     
         System.out.println("Enter name");
-        System.out.println("Enter name");
         name=scanner.next();
         while(playing){
         chooseGame=0;
