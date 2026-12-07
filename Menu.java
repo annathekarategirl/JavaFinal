@@ -36,7 +36,7 @@ public class Menu{
             case 1: score+=Game.oomfBrawl(name); break;
             case 2: score+=Game.Wordle();break;
             case 3: score+=Game.Jamygame(name);break;
-            case 4: score+=Game.Jiyagame();break;
+            case 4: Game.Jiyagame();break;//score+=Game.Jiyagame();break;
             default: System.out.print("Not a game lol");
         }
         chooseGame=0;

@@ -1,7 +1,9 @@
 public abstract class generalAbstract {
     private String name;
     private int health;
-
+    generalAbstract(){
+        
+    }
     //constructor
     public generalAbstract(String name, int health) {
         this.name = name;
