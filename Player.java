@@ -16,12 +16,12 @@ public class Player extends Person {
     public Player() {
     }
 
-    public Player(int happinessPoints,String name) {
+    public Player(int happinessPoints,String name, int health) {
     this.happinessPoints = happinessPoints;
     this.peopleFought = 0;
     this.peopleOomfed = 0;
     this.fightOomfRatio = 0;
-    super(name);
+    super(name,health);
 }
 
     public String getName() {

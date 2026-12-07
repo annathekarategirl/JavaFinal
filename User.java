@@ -3,7 +3,7 @@ Author: Jiya :)
 Purpose: keeps track of the player's progress throughout the game. 
 */
 import java.util.ArrayList;
-public class User extends generalAbstract {
+public class User extends Person {
 
     // stores all letters the player has guessed
     private ArrayList<Character> guessedLetters;
