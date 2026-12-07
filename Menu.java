@@ -1,12 +1,14 @@
 //PUT AI PLEDGE ON EVERY FILE
 
 
-import java.util.Scanner;
-import java.util.InputMismatchException;
-import javax.xml.validation.Schema;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Random;
+import java.util.InputMismatchException;
+import java.util.Scanner;
 public class Menu{
     public static void main(String[] args) {
     //central menu system
@@ -21,6 +23,73 @@ public class Menu{
         String name="";
         System.out.println("Enter name");
         name=scanner.next();
+
+
+//Anna tester; feel free to make your own testing file!
+//File System 
+//Scanner file_scanner = new Scanner (System.in);
+Path filepath = Path.of("Game_file.txt");
+boolean player_found=false; 
+int lineNumber = 0; 
+try{
+    if(Files.exists(filepath)){
+        Scanner fileScanner = new Scanner(filepath);
+        while (fileScanner.hasNextLine()){
+            String line = fileScanner.nextLine();
+            lineNumber++;
+            if(line.equals(name)&&!name.equals("")){
+                System.out.println("Found"+ name + "on line " + lineNumber);
+                if (fileScanner.hasNextLine()){
+                    String scoreLine = fileScanner.nextLine();
+                    lineNumber++;
+                    score = Integer.parseInt((scoreLine));
+                    System.out.println("Score is on line " + lineNumber + ": "+ score);
+                }
+                player_found = true;
+                break; 
+
+            }
+
+        }
+        fileScanner.close();
+    }
+    if (!player_found && name.equals("")){
+        String new_entry = name;
+        Files.writeString(filepath,
+            name+'\n', 
+            StandardOpenOption.CREATE,
+            StandardOpenOption.APPEND
+        );
+    }
+}catch (FileNotFoundException e){
+    //random stuff 
+} catch (IOException a){
+    //random stuff 
+}
+try {
+    if(!player_found){
+        String score_entry = ""+score;
+        Files.writeString(
+            filepath, 
+            score_entry+'\n',
+            StandardOpenOption.CREATE,
+            StandardOpenOption.APPEND
+        );
+    }else{
+        ArrayList<String> lines = new ArrayList<>(Files.readAllLines(filepath));
+        lines.set(lineNumber-1, ""+score);
+        Files.write(filepath, lines);
+    }
+    Files.writeString(Path.of("Game_file.txt"), "The username is : " + name + "\nThe Score is: " + score );
+} catch (IOException e) {
+    System.out.println("File failed");
+}
+
+
+
+
+
+
         while(playing){
         chooseGame=0;
         System.out.println("1: oomf brawl\n2: Genesis game\n3:JAmey game\n4:Jiya game");
@@ -57,9 +126,11 @@ public class Menu{
             default: System.out.println("don't try to be funny");playing=false;break;
         }
         }
+
+
+
     }
 }
 
-       
-//Anna tester; feel free to make your own testing file!
+
 

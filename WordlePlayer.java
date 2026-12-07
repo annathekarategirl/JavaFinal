@@ -1,4 +1,4 @@
-public class WordlePlayer extends generalAbstract{
+public class WordlePlayer extends Person{
     private String name="y/n";
     protected int health=600;
 
