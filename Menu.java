@@ -22,6 +22,7 @@ public class Menu{
         System.out.println("Enter name");
         name=scanner.next();
         while(playing){
+        chooseGame=0;
         System.out.println("1: oomf brawl\n2: Genesis game\n3:JAmey game\n4:Jiya game");
         while(chooseGame!=1&&chooseGame!=2){
         try{
@@ -33,7 +34,7 @@ public class Menu{
         switch(chooseGame){
             
             case 1: score+=Game.oomfBrawl(name); break;
-            case 2: score+=Game.gensisgame();break;
+            case 2: score+=Game.Wordle();break;
             case 3: score+=Game.Jamygame(name);break;
             case 4: score+=Game.Jiyagame();break;
             default: System.out.print("Not a game lol");

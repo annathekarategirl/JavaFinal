@@ -67,9 +67,42 @@ public class Game {
     }
 
     
-    public static int gensisgame(){
-        return 1;
-    }
+    public static int Wordle(){
+        WordleGame wordle =new WordleGame();
+        Scanner myScanner = new Scanner(System.in);
+        //Making a player object
+        //WordlePlayer myplayer = new WordlePlayer(name);
+        WordlePlayer myplayer = new WordlePlayer();
+
+        //System.out.println("Enter your word guess !");
+        //String userGuess = myScanner.nextLine();
+        int counter = 5; 
+        wordle.ChooseWord();
+        while((wordle.getIsMatch()!=true) && (counter > 0) ){
+            System.out.println("Enter your word guess !");
+            String userGuess = myScanner.nextLine();
+            //userGuess.nextLine();
+            wordle.wordleEvalulator(userGuess);
+            wordle.Feedback();
+            counter -= 1; 
+            myplayer.minusHealth();
+            if (wordle.getIsMatch()) {
+            System.out.println("You guessed it!");
+            //myplayer.minusHealth()+100;
+            myplayer.setHealth(myplayer.getHealth()+100);
+
+
+        }
+        }
+        if (counter == 0){
+            System.out.println("Out of tries! The word was: " + wordle.getwordleOftheDay());
+
+        }
+        System.out.println(myplayer.getHealth());
+        //System.out.print(counter);
+        return (myplayer.getHealth());
+        
+        }
     public static int Jamygame(String name){
         
 JameyPlayer JameyPlayer = new JameyPlayer();
@@ -179,6 +212,61 @@ JameyPlayer JameyPlayer = new JameyPlayer();
   
     
     public static int Jiyagame(){
-        return 1;
+        Scanner input = new Scanner(System.in);
+
+System.out.print("Enter your name: ");
+String playerName = input.nextLine();
+
+Hangman game = new Hangman(playerName);
+game.startGame();
+
+// tests the word class
+Word testWord = new Word("apple");
+
+ArrayList<Character> guesses = new ArrayList<>();
+guesses.add('a');
+guesses.add('p');
+
+System.out.println("testing word class:");
+
+// tests displaying the guessed letters
+System.out.println("expected: a p p _ _");
+System.out.println("actual: " + testWord.displayWord(guesses));
+
+// tests checking if a letter is in the word
+System.out.println("expected: true");
+System.out.println("actual: " + testWord.checkLetter('a'));
+
+// tests checking if the word is complete
+System.out.println("expected: false");
+System.out.println("actual: " + testWord.isComplete(guesses));
+
+// tests the user class
+User testUser = new User("yo");
+
+System.out.println("\ntesting user class:");
+
+// tests getting the player's name
+System.out.println("expected: yo");
+System.out.println("actual: " + testUser.getName());
+
+// tests adding a new guess
+System.out.println("expected: yo");
+System.out.println("actual: " + testUser.makeGuess('a'));
+
+// tests preventing duplicate guesses
+System.out.println("expected: false");
+System.out.println("actual: " + testUser.makeGuess('a'));
+
+// tests losing an attempt
+testUser.loseAttempt();
+
+System.out.println("expected: 5");
+System.out.println("actual: " + testUser.getAttemptsLeft());
+
+// starts an actual hangman game
+System.out.println("\nstarting hangman game!");
+return 500-(guesses.size()*5);
     }
+
 }
