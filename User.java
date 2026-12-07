@@ -3,50 +3,28 @@ Author: Jiya :)
 Purpose: keeps track of the player's progress throughout the game. 
 */
 import java.util.ArrayList;
+public class User extends generalAbstract {
 
-public class User {
-
-    private String name;
-    //stores all letters the player has guessed
+    // stores all letters the player has guessed
     private ArrayList<Character> guessedLetters;
-    private int attemptsLeft;
 
-    //creates a new player with six attempts
+    // creates a new player with six attempts
     public User(String name) {
-        this.name = name;
+        super(name, 6);
         guessedLetters = new ArrayList<>();
-        attemptsLeft = 6;
     }
 
-    //returns the player's name
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    //returns the list of guessed letters
+    // returns list of guessed letters
     public ArrayList<Character> getGuessedLetters() {
         return guessedLetters;
     }
 
-    //updates the list of guessed letters
+    // updates info
     public void setGuessedLetters(ArrayList<Character> guessedLetters) {
         this.guessedLetters = guessedLetters;
     }
 
-    public int getAttemptsLeft() {
-        return attemptsLeft;
-    }
-
-    //changes the number of attempts remaining
-    public void setAttemptsLeft(int attemptsLeft) {
-        this.attemptsLeft = attemptsLeft;
-    }
-
-    //adds a guess if the player has not guessed that letter before
+    // adds a guess if the player has not guessed that letter before
     public boolean makeGuess(char letter) {
         letter = Character.toLowerCase(letter);
 
@@ -58,17 +36,16 @@ public class User {
         return true;
     }
 
-    // removes one attempt after an incorrect guess
+    // removes one attempt if incorrect
     public void loseAttempt() {
-        attemptsLeft--;
+        setHealth(getHealth() - 1);
     }
 
-    // returns the player's information
+    // returns info
     @Override
     public String toString() {
-        return "Player: " + name +
-               "\nAttempts left: " + attemptsLeft +
+        return "Player: " + getName() +
+               "\nAttempts left: " + getHealth() +
                "\nGuessed letters: " + guessedLetters;
     }
 }
-
