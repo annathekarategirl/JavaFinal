@@ -24,7 +24,7 @@ class JameyPlayer extends Person{
         return health;
     }
     public void reset(){
-        health = 21;
+        health = 25;
         money = 0;
     }
 }
