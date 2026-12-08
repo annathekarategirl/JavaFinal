@@ -12,6 +12,9 @@ Jamey B
 Jiya M
 12/7/2026*/
 
+/**
+    *Oomf is a type of person that you can be friends with or fight
+    */
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -32,6 +35,11 @@ public class Oomf extends Person {
         //figure out health stuff
         
     }
+    /**
+    *Getters and setters
+    *Getters: returns getting value
+    *Setters: takes value as param and sets to that param
+    */
 
     @Override
     public String getName() {
@@ -49,14 +57,18 @@ public class Oomf extends Person {
     public void setDialogue(String[] dialogue) {
         this.dialogue = dialogue;
     }
-
+/**
+    *Loops through dialogue attribute and prints each line after user presses enter
+    */
     public void printDialogue() {
         for(int i=0; i<dialogue.length;i++){
             System.out.print(dialogue[i]);
             String input=scanner.nextLine();
         } switchOomfed();
     }
-
+/**
+    *Switches oomf to other bool
+    */
     public void switchOomfed() {
         if(oomfed){oomfed=false;}else{oomfed=true;}
     }
