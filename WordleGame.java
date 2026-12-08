@@ -31,7 +31,7 @@ public class WordleGame {
         //int val = (int)Math.random()*wordList.size();
         int val = (int)(Math.random()*wordList.size());
         this.wordleOftheDay=wordList.get(val);
-        System.out.print(getwordleOftheDay());
+        //System.out.print(getwordleOftheDay());
     }
     public  void  setwordleOftheDay(String wordleOftheDay){
         this.wordleOftheDay=wordleOftheDay;
