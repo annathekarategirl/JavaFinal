@@ -79,7 +79,7 @@ public class Game {
             }
         }
         catch(InputMismatchException e){
-            System.out.println("plese enter a numebr next time");
+            System.out.println("plese enter a number next time");
             scanner.next();
         }}
         player.ending();
@@ -226,7 +226,7 @@ JameyPlayer JameyPlayer = new JameyPlayer();
             }
         }
         catch(InputMismatchException e){
-            System.out.println("plese enter a numebr next time");
+            System.out.println("plese enter a number next time");
             input.next();
         }
     }
