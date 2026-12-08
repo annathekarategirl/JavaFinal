@@ -115,7 +115,7 @@ try{
             default: System.out.println("don't try to be funny");playing=false;break;
         }
         }
-
+System.out.print("Thanks!");
 
 //after game update score
 try {
