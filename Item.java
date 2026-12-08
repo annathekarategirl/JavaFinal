@@ -6,6 +6,9 @@ Jamey B
 Jiya M
 12/7/2026*/
 
+/**
+    *Item
+    */
 class Item{
     private String name;
     private int health;
