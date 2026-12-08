@@ -53,7 +53,7 @@ public class Game {
             //do some error handling
             
             int choiceFO=0;
-            choiceFO=player.choiceFO();
+            
             if(choiceFO==1){
                 player.setHappiness(player.getHappiness()-25);
                 player.fight(currentOomf);
