@@ -5,7 +5,7 @@ Genesis I
 Jamey B
 Jiya M
 12/7/2026*/
-
+//Manager class with everyone's game methods.
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,6 +14,11 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Game {
+        
+        /**Anna's game. Choose to fight or befriend people
+        *@param name Player name
+        *@return happinessPoints points based on player choices*/
+        
         public static int oomfBrawl(String name){
         //Init oomfs
         ArrayList<Oomf> oomfs=new ArrayList<>();
@@ -50,8 +55,8 @@ public class Game {
             oomfs.remove(0);
             System.out.println("You approach "+currentOomf.getName());
             System.out.println("Do you want to fight them or say hi? (1 for fight, 2 for greet) ");
-            //do some error handling
-            
+         
+            //Choose to fight or befriend
             int choiceFO=0;
             choiceFO=player.choiceFO();
             if(choiceFO==1){
@@ -63,19 +68,25 @@ public class Game {
                 player.addOomfed();
                 player.setHappiness(player.getHappiness()+25);
             }
+                //Choose again
             System.out.print("Now that you got to know them, are you going to fight them? (1: yes, 2: no)");
             choiceFO=player.choiceFO();
             switch(choiceFO){
                 case 1: player.setHappiness(player.getHappiness()-50);player.fight(currentOomf);continue;
                 case 2: player.setHappiness(player.getHappiness()+25);System.out.println("Yay you have a friend!");player.addOomfed();continue;//Do happiness points somewhere
                 default: System.out.println("Your ");continue;//error handling eventually
-            }
+            } 
         }
+                //Ending print statements
         player.ending();
+                //Adds happiness to overall score
         return player.getHappiness();
     }
 
-    
+    //Genesis Game
+        /** Wordle
+       * @return health health points based on guesses
+       */
     public static int Wordle(){
         WordleGame wordle =new WordleGame();
         Scanner myScanner = new Scanner(System.in);
@@ -112,6 +123,11 @@ public class Game {
         return (myplayer.getHealth());
         
         }
+
+        /**Dive sim
+        *@param name player name
+        *@return maxMoney returns money to be counted as points
+        */
     public static int Jamygame(String name){
         
 //inisalizing items and varables 
@@ -226,7 +242,9 @@ JameyPlayer JameyPlayer = new JameyPlayer();
     return maxMoney;
 }
   
-    
+    /**Hangman
+        *@return health the player health as points
+        */
 public static int Jiyagame(){
     Scanner input = new Scanner(System.in);
 
@@ -282,7 +300,7 @@ System.out.println("actual: " + testUser.getHealth());
 
 // starts an actual hangman game
 System.out.println("\nstarting hangman game!");
-return 4;
+return testUser.getHealth();
 }
 
 }
