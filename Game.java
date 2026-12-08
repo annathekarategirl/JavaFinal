@@ -5,7 +5,7 @@ Genesis I
 Jamey B
 Jiya M
 12/7/2026*/
-
+//Manager class with everyone's game methods.
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,6 +14,11 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Game {
+        
+        /**Anna's game. Choose to fight or befriend people
+        *@param name Player name
+        *@return happinessPoints points based on player choices*/
+        
         public static int oomfBrawl(String name){
         //Init oomfs
         ArrayList<Oomf> oomfs=new ArrayList<>();
@@ -64,6 +69,7 @@ public class Game {
                 player.addOomfed();
                 player.setHappiness(player.getHappiness()+25);
             }
+                //Choose again
             System.out.print("Now that you got to know them, are you going to fight them? (1: yes, 2: no)");
                choiceFO = scanner.nextInt();
             switch(choiceFO){
@@ -77,6 +83,7 @@ public class Game {
             scanner.next();
         }}
         player.ending();
+                //Adds happiness to overall score
         return player.getHappiness();
     }
     
@@ -118,6 +125,11 @@ public class Game {
         return (myplayer.getHealth());
         
         }
+
+        /**Dive sim
+        *@param name player name
+        *@return maxMoney returns money to be counted as points
+        */
     public static int Jamygame(String name){
         
 //inisalizing items and varables 
@@ -294,7 +306,7 @@ System.out.println("actual: " + testUser.getHealth());
 
 // starts an actual hangman game
 System.out.println("\nstarting hangman game!");
-return 4;
+return testUser.getHealth();
 }
 
 }

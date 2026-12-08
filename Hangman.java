@@ -1,6 +1,7 @@
 /*
 Author: Jiya :)
-Purpose: this is the file that will help compile hangman and connect the dots between the other 2 files (User & Word). 
+Purpose: this is the file that will help compile hangman and connect the dots between all the other files. 
+Date: 12/7/2026
 */
 /*Our group has only used resources indicated below that are allowable. Any use of AI followed the course AI Use Policy and is documented in our code. The work submitted is
 our group’s, and only our group’s, work. 
