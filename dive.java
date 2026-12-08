@@ -22,16 +22,16 @@ JameyPlayer JameyPlayer = new JameyPlayer();
         items.add(new Item("tank",3,0));
         items.add(new Item("large tank",5,0));
         items.add(new Item("lantern",1,0));
-        items.add(new Item("sharp debre",-10,-50));
+        items.add(new Item("sharp debris",-10,-50));
         items.add(new Item("trash",-1,-10));
         items.add(new Item("small treaure",0,35));
-        items.add(new Item("debre",-5,-10));
+        items.add(new Item("debris",-5,-10));
         items.add(new Item("gold coin",0,25));
         Item goodCreature = new Item("good Creature", -1,-10);
         Item badCreature = new Item("Creature", -5,-30);
         Item sub = new Item("explosion", -20,-20);        
         Item pirateToken = new Item("token", 10,500);
-        System.out.println("welcome to your journy under the sea start by diveing and find treauser ");
+        System.out.println("Welcome to your journey under the sea! Start by diving and finding treasure.");
         System.out.println("good luck");
         int maxMoney = 0;
         //runs forever until quit
@@ -46,20 +46,23 @@ JameyPlayer JameyPlayer = new JameyPlayer();
             System.out.println("1. dive deeper");
             System.out.println("2. surface");
             int user = input.nextInt();
-            int eventChance = x.nextInt(100)+1;
+            
+            //add depthg to the users depth and calculates what that means for the player 
+            if (user == 1){
+                int eventChance = x.nextInt(100)+1;
             //gives the user random events
             if(eventChance <= 10){
                 System.out.println("A creature attacked you ");
-                System.out.println("luckaly you were able to escape with little damage");
+                System.out.println("Luckily you were able to escape with little damage.");
                 JameyPlayer.find(goodCreature);
             }
             else if(eventChance <= 20){
                 System.out.println("A creature attacked you ");
-                System.out.println("luckaly you were able to escape");
+                System.out.println("Luckily you were able to escape.");
                 JameyPlayer.find(badCreature);
             }
             if(eventChance == 21){
-                System.out.println("a submarine nearbye imploded");
+                System.out.println("A submarine nearby imploded!");
                 System.out.println("the blast throws you down deeper");
                 JameyPlayer.find(sub);
             }
@@ -68,8 +71,6 @@ JameyPlayer JameyPlayer = new JameyPlayer();
                 System.out.println("youve been given all this world has to offer");
                 JameyPlayer.find(pirateToken);
             }
-            //add depthg to the users depth and calculates what that means for the player 
-            if (user == 1){
                 System.out.println("the water darkens");
                 currentHealth += x.nextInt(13)+1;
                 if (currentHealth > (JameyPlayer.getHealth())){
@@ -78,7 +79,7 @@ JameyPlayer JameyPlayer = new JameyPlayer();
                     playing = false;
                 }
                 else if(currentHealth == (JameyPlayer.getHealth())){
-                    System.out.println("you made it to a shipwreak just before running out of health");
+                    System.out.println("You made it to a shipwreck just before running out of oxygen!");
                     System.out.println("you found 3 items");
                     for(int i = 0; i < 3; i++){
                         Item z = items.get(x.nextInt(items.size()));
@@ -91,7 +92,11 @@ JameyPlayer JameyPlayer = new JameyPlayer();
                     JameyPlayer.find(z);
                     System.out.println("thats amazing you found a "+(z.getName()));
                 }
-
+                if (playing && currentHealth > (JameyPlayer.getHealth())){
+                    System.out.println("you went too deep");
+                    JameyPlayer.reset();
+                    playing = false;
+                }
             }
             if(user == 2){
                 System.out.println("you returned to the surface");

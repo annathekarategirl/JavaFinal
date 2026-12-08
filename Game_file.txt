@@ -1,2 +1,9 @@
-The username is : j
-The Score is: 0
+
+j
+0
+l
+1104
+po
+1000
+1
+10

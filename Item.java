@@ -6,6 +6,9 @@ Jamey B
 Jiya M
 12/7/2026*/
 
+/**
+    *Item
+    */
 class Item{
     private String name;
     private int health;
@@ -15,6 +18,9 @@ class Item{
         this.health = health;
         this.money = money;
     }
+   /**
+   *Getters
+   */
     public String getName(){
         return name;
     }
