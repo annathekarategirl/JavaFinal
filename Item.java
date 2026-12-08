@@ -18,6 +18,9 @@ class Item{
         this.health = health;
         this.money = money;
     }
+   /**
+   *Getters
+   */
     public String getName(){
         return name;
     }
