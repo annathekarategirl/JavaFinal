@@ -6,6 +6,10 @@ Jamey B
 Jiya M
 12/7/2026*/
 
+/**
+*Jamey Player
+    */
+
 class JameyPlayer extends Person{
     private int money;
     private int health=25;
@@ -13,6 +17,10 @@ class JameyPlayer extends Person{
         health = 25;
         money = 0;
     }
+    /**
+    *Finds item
+    @param thing the item
+    */
     public void find(Item thing){
         health += thing.getHealth();
         money += thing.getMoney();
@@ -23,6 +31,9 @@ class JameyPlayer extends Person{
     public int getHealth(){
         return health;
     }
+    /**
+    *Resets values
+    */
     public void reset(){
         health = 25;
         money = 0;
