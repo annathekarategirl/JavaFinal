@@ -22,6 +22,12 @@ public class WordleGame {
         this.wordList.add("rice");
         this.wordList.add("time");
         this.wordList.add("food");
+        this.wordList.add("fine");
+        this.wordList.add("nine");
+        this.wordList.add("line");
+        this.wordList.add("mine");
+        this.wordList.add("dime");
+
         this.CorrectPostion = new ArrayList<>();
         this.WrongPostion = new ArrayList<>();
         this.IncorrectWord = new ArrayList<>();
